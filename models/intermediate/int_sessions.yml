@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: int_sessions
+    description: "Session-level metrics derived from product events"
+    columns:
+      - name: session_id
+        description: "Unique identifier for the session"
+        data_tests:
+          - unique
+          - not_null
+
+      - name: session_start_at
+        description: "Timestamp of the first event in the session"
+
+      - name: session_end_at
+        description: "Timestamp of the last event in the session"
+
+      - name: session_duration_secs
+        description: "Duration of the session in seconds, from session_start_at to session_end_at"
+
+      - name: event_count
+        description: "Count of distinct events in the session"
+
+      - name: entry_page
+        description: "First page viewed in the session, based on the earliest page_view event"
+
+      - name: exit_page
+        description: "Last page viewed in the session, based on the latest page_view event"
+
+      - name: is_bounce
+        description: "True when the session contains only one event"

@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: event_funnel
+    description: "Production-ready signup funnel metrics for product analysis, including step-to-step conversion, drop-off, velocity, and end-to-end completion rates"
+    columns:
+      - name: step_order
+        description: "Ordinal position of the funnel step transition, starting at 1"
+        data_tests:
+          - unique
+          - not_null
+
+      - name: current_step
+        description: "Event name for the funnel step where sessions are counted"
+        data_tests:
+          - unique
+          - not_null
+
+      - name: next_step
+        description: "Event name for the immediately following funnel step"
+
+      - name: sessions_at_step
+        description: "Number of eligible sessions that reached the current step in sequential order"
+
+      - name: sessions_advanced
+        description: "Number of sessions that reached the next step after the current step in sequential order"
+
+      - name: step_conversion_rate_pct
+        description: "Percentage of sessions at the current step that advanced to the next step"
+
+      - name: step_drop_off_rate_pct
+        description: "Percentage of sessions at the current step that did not advance to the next step"
+
+      - name: avg_secs_to_next_step
+        description: "Average seconds between the current step and the next step for sessions that advanced"
+
+      - name: avg_secs_from_funnel_start
+        description: "Average seconds from session start to reaching the next step for sessions that advanced"
+
+      - name: end_to_end_conversion_rate_pct
+        description: "Percentage of funnel starters that completed the final funnel step"
+
+      - name: report_generated_at
+        description: "Timestamp when the funnel metrics table was built"

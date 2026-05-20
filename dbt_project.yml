@@ -1,0 +1,58 @@
+
+# Name your project! Project names should contain only lowercase characters
+# and underscores. A good package name should reflect your organization's
+# name or the intended use of these models
+name: 'snowflake_analytics'
+version: '1.0.0'
+
+# This setting configures which "profile" dbt uses for this project.
+profile: 'snowflake_analytics'
+
+# These configurations specify where dbt should look for different types of files.
+# The `model-paths` config, for example, states that models in this project can be
+# found in the "models/" directory. You probably won't need to change these!
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:         # directories to be removed by `dbt clean`
+  - "target"
+  - "dbt_packages"
+
+vars:
+  funnel_steps:
+    - view_page
+    - signup_started
+    - email_entered
+    - plan_selected
+    - payment_entered
+    - signup_completed
+    - purchase
+
+# Configuring models
+# Full documentation: https://docs.getdbt.com/docs/configuring-models
+
+models:
+  snowflake_analytics:
+    staging:
+      +schema: stg_events
+      src_events:
+        +materialized: incremental
+        +unique_key: events_sk
+        # todo: leaving as merge strategy for now but being an event table an insert overwrite strategy based on max(event_timestamp) may be more appropriate
+        +incremental_strategy: merge
+        +cluster_by: ['session_id', 'event_name', 'key_name', 'user_id']
+    intermediate:
+      +materialized: table
+      +schema: stg_events
+    mart:
+      +schema: mart
+      signup_session_progress:
+        +materialized: table
+        +cluster_by: ['session_id', 'session_start_at', 'blended_user_id', 'session_source']
+      event_funnel:
+        +materialized: table
+

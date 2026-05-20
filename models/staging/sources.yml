@@ -1,0 +1,8 @@
+version: 2
+
+sources:
+  - name: raw
+    database: candidate_db
+    schema: raw
+    tables:
+      - name: raw_product_events

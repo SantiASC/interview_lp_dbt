@@ -1,0 +1,62 @@
+version: 2
+
+models:
+  - name: signup_session_progress
+    description: "Session-level signup funnel progress for eligible new-prospect sessions, including step timestamps and sequential reach flags"
+    columns:
+      - name: session_id
+        description: "Unique identifier for the session"
+        data_tests:
+          - unique
+          - not_null
+
+      - name: session_start_at
+        description: "Timestamp of the first event in the session"
+
+      - name: blended_user_id
+        description: "Coalesced user identifier for the session from int_sessions"
+
+      - name: session_source
+        description: "Traffic source captured at the start of the session"
+
+      - name: view_page_at
+        description: "First timestamp the session reached the view_page funnel step in sequence"
+
+      - name: signup_started_at
+        description: "First timestamp the session reached the signup_started funnel step in sequence"
+
+      - name: email_entered_at
+        description: "First timestamp the session reached the email_entered funnel step in sequence"
+
+      - name: plan_selected_at
+        description: "First timestamp the session reached the plan_selected funnel step in sequence"
+
+      - name: payment_entered_at
+        description: "First timestamp the session reached the payment_entered funnel step in sequence"
+
+      - name: signup_completed_at
+        description: "First timestamp the session reached the signup_completed funnel step in sequence"
+
+      - name: purchase_at
+        description: "First timestamp the session reached the purchase funnel step in sequence"
+
+      - name: reached_step_1
+        description: "True when the session reached view_page in the defined funnel order"
+
+      - name: reached_step_2
+        description: "True when the session reached signup_started after view_page in order"
+
+      - name: reached_step_3
+        description: "True when the session reached email_entered after prior steps in order"
+
+      - name: reached_step_4
+        description: "True when the session reached plan_selected after prior steps in order"
+
+      - name: reached_step_5
+        description: "True when the session reached payment_entered after prior steps in order"
+
+      - name: reached_step_6
+        description: "True when the session reached signup_completed after prior steps in order"
+
+      - name: reached_step_7
+        description: "True when the session reached purchase after prior steps in order"

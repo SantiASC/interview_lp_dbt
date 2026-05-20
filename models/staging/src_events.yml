@@ -1,0 +1,35 @@
+version: 2
+
+models:
+  - name: src_events
+    description: "Staging model for product events with flattened payload properties"
+    columns:
+      - name: events_sk
+        description: "Surrogate key generated from event_id, event_name, session_id, and key_name"
+        data_tests:
+          - unique
+          - not_null
+
+      - name: event_id
+        description: "Unique identifier for the event"
+
+      - name: event_timestamp
+        description: "Timestamp when the event occurred"
+
+      - name: event_name
+        description: "Name of the event extracted from the payload"
+
+      - name: session_id
+        description: "Session identifier associated with the event"
+
+      - name: user_id
+        description: "Authenticated user identifier associated with the event"
+
+      - name: anon_id
+        description: "Anonymous user identifier associated with the event"
+
+      - name: key_name
+        description: "Property key from the flattened payload props"
+
+      - name: value
+        description: "Property value from the flattened payload props"

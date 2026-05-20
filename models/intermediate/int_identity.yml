@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: int_identity
+    description: "Identity stitching table mapping anonymous IDs to authenticated user IDs at signup completion"
+    columns:
+      - name: anon_id
+        description: "Anonymous identifier observed before or during signup"
+        data_tests:
+          - unique
+          - not_null
+
+      - name: user_id
+        description: "Authenticated user identifier established at signup completion"
+        data_tests:
+          - not_null
